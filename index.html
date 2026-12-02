@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#7be0e4"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><title>AquaGarden - Nuôi Cây & Nhắc Nhở Uống Nước</title>
 <style>
 :root{--ink:#1f5570;--sub:#5d8ca5;--card:#ffffffdb;--acc:#1f9bd8;--bg1:#7be0e4;--bg2:#d8f6ef;--line:#c5e6ef;--in:#f2fbfd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e3f6fb;--sub:#9cc7d6;--card:#173a4ae8;--bg1:#14576b;--bg2:#0d2f3d;--line:#245468;--in:#0f2b38}}
-:root[data-theme="dark"]{--ink:#e3f6fb;--sub:#9cc7d6;--card:#173a4ae8;--bg1:#14576b;--bg2:#0d2f3d;--line:#245468;--in:#0f2b38}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e3f6fb;--sub:#9cc7d6;--card:#1d5468e8;--bg1:#1c7a92;--bg2:#0e3c4e;--line:#2f7088;--in:#12394a}}
+:root[data-theme="dark"]{--ink:#e3f6fb;--sub:#9cc7d6;--card:#1d5468e8;--bg1:#1c7a92;--bg2:#0e3c4e;--line:#2f7088;--in:#12394a}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{font-family:"Nunito","Quicksand","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2));-webkit-tap-highlight-color:transparent}
 #app{max-width:480px;margin:auto;height:100%;display:flex;flex-direction:column}
@@ -54,9 +54,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(min-width:900px){#app{max-width:1040px}.hm{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.stage svg{height:390px}}
 input[type=time]{font-size:1.05rem;font-weight:700}.qt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qt .chip{padding:5px 9px;font-size:12px;min-width:0}
 /* ===== Glossy 3D game layer ===== */
+body{background:radial-gradient(120% 60% at 50% 0%,#ffffff26,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed}
 :root{--cardA:#ffffffee;--cardB:#e6f8fbe6;--edge:#ffffffb3;--shade:#1a6a8a40;--cast:#0e4a6a30;--hi:#ffffffcc;--lo:#1f5570}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cardA:#1f566b;--cardB:#133746;--edge:#ffffff24;--shade:#00000059;--cast:#00000059;--hi:#ffffff30;--lo:#000}}
-:root[data-theme="dark"]{--cardA:#1f566b;--cardB:#133746;--edge:#ffffff24;--shade:#00000059;--cast:#00000059;--hi:#ffffff30;--lo:#000}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cardA:#2a7b93;--cardB:#16475b;--edge:#ffffff38;--shade:#00000047;--cast:#00000052;--hi:#ffffff45;--lo:#000}}
+:root[data-theme="dark"]{--cardA:#2a7b93;--cardB:#16475b;--edge:#ffffff38;--shade:#00000047;--cast:#00000052;--hi:#ffffff45;--lo:#000}
 .card,.pill,.ib,.seg,nav,#modal>div{background:linear-gradient(180deg,var(--cardA),var(--cardB));border:1px solid var(--edge)}
 .card{border-radius:22px;box-shadow:0 10px 22px var(--cast),inset 0 1px 0 var(--hi),inset 0 -3px 0 var(--shade)}
 .pill{box-shadow:0 4px 10px var(--cast),inset 0 1px 0 var(--hi),inset 0 -2px 0 var(--shade)}
