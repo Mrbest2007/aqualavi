@@ -53,80 +53,82 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hm{display:block}.chip small{display:block;font-weight:600}
 @media(min-width:900px){#app{max-width:1040px}.hm{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.stage svg{height:390px}}
 input[type=time]{font-size:1.05rem;font-weight:700}.qt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qt .chip{padding:5px 9px;font-size:12px;min-width:0}
-/* ===== Pearl-white glossy candy UI ===== */
-:root{--ink:#10435a;--sub:#4a7a91;--s:#38c984;
- --cardA:#ffffff;--cardB:#e9f8fb;--edge:#ffffff;--lip:#b6e2ee;--shade:#6bbad03a;--cast:#2a8aa930;--hi:#fff;--trayA:#e3f5fb;--trayB:#f4fcfe;
- --c1:color-mix(in srgb,var(--acc) 52%,#fff);--c2:var(--acc);--cd:color-mix(in srgb,var(--acc) 58%,#06304a);
- --d1:color-mix(in srgb,var(--s) 52%,#fff);--d2:var(--s);--dd:color-mix(in srgb,var(--s) 58%,#06304a);
- --page:radial-gradient(75% 42% at 0% 0%,color-mix(in srgb,var(--bg1) 70%,transparent),transparent 72%),radial-gradient(70% 40% at 100% 100%,color-mix(in srgb,var(--s) 38%,transparent),transparent 72%),radial-gradient(60% 30% at 100% 28%,#bfe8ff88,transparent 72%),radial-gradient(60% 30% at 0% 70%,#c9f5dd77,transparent 72%),linear-gradient(180deg,#fcfeff,#eef9f8);--spark:#fff;--spark2:#7fd6f0}
+/* ===== Pastel candy UI (hồng - tím - xanh trời) ===== */
+:root{--ink:#1d3a5f;--sub:#6a6a98;--s:#40d8a6;--n1:#12957a;--n2:#7447c4;
+ --cardA:#ffffff;--cardB:#f4ebfb;--edge:#ffffff;--lip:#d9c9ef;--shade:#b79be83a;--cast:#8a5fc034;--hi:#fff;--trayA:#e5f1ff;--trayB:#f6fbff;
+ --c1:color-mix(in srgb,var(--acc) 50%,#fff);--c2:var(--acc);--cd:color-mix(in srgb,var(--acc) 60%,#06304a);
+ --d1:color-mix(in srgb,var(--s) 50%,#fff);--d2:var(--s);--dd:color-mix(in srgb,var(--s) 62%,#06304a);
+ --page:radial-gradient(60% 55% at 0% 30%,#ffc2dd,transparent 70%),radial-gradient(55% 45% at 50% 0%,#dccaff,transparent 70%),radial-gradient(60% 55% at 100% 40%,#bfe2ff,transparent 70%),linear-gradient(100deg,#ffd9ec 0%,#e7dcff 48%,#cde8ff 100%);--spark:1}
+:root[data-skin=matcha],:root[data-skin=lavender],:root[data-skin=coral]{--page:radial-gradient(75% 42% at 0% 0%,color-mix(in srgb,var(--bg1) 75%,transparent),transparent 72%),radial-gradient(70% 40% at 100% 100%,color-mix(in srgb,var(--s) 40%,transparent),transparent 72%),linear-gradient(180deg,#fdfdff,color-mix(in srgb,var(--bg2) 80%,#fff))}
 :root[data-skin=matcha]{--s:#3bb8e8}:root[data-skin=lavender]{--s:#ff9fc6}:root[data-skin=coral]{--s:#ffb347}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cardA:#2c7f98;--cardB:#17485c;--edge:#ffffff40;--lip:#0a2c3a;--shade:#00000040;--cast:#00000059;--hi:#ffffff55;--trayA:#103847;--trayB:#16465a;--page:radial-gradient(80% 40% at 50% 0%,#ffffff22,transparent 65%),linear-gradient(180deg,var(--bg1),var(--bg2));--spark:#cfeeff;--spark2:#7fd6f0}}
-:root[data-theme="dark"]{--cardA:#2c7f98;--cardB:#17485c;--edge:#ffffff40;--lip:#0a2c3a;--shade:#00000040;--cast:#00000059;--hi:#ffffff55;--trayA:#103847;--trayB:#16465a;--page:radial-gradient(80% 40% at 50% 0%,#ffffff22,transparent 65%),linear-gradient(180deg,var(--bg1),var(--bg2));--spark:#cfeeff;--spark2:#7fd6f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8f4ff;--sub:#a9c4dc;--n1:#8af0cf;--n2:#d3b8ff;--cardA:#34508a;--cardB:#2a2f66;--edge:#ffffff40;--lip:#171a3d;--shade:#00000040;--cast:#00000059;--hi:#ffffff55;--trayA:#1d2a5c;--trayB:#2b3a78;--page:radial-gradient(80% 40% at 50% 0%,#ffffff1c,transparent 65%),linear-gradient(160deg,#4a3a86,#2c4a8a 55%,#1d6a8c)}}
+:root[data-theme="dark"]{--ink:#e8f4ff;--sub:#a9c4dc;--n1:#8af0cf;--n2:#d3b8ff;--cardA:#34508a;--cardB:#2a2f66;--edge:#ffffff40;--lip:#171a3d;--shade:#00000040;--cast:#00000059;--hi:#ffffff55;--trayA:#1d2a5c;--trayB:#2b3a78;--page:radial-gradient(80% 40% at 50% 0%,#ffffff1c,transparent 65%),linear-gradient(160deg,#4a3a86,#2c4a8a 55%,#1d6a8c)}
 body{background:var(--page);background-attachment:fixed}
 #app{position:relative;z-index:1}
-/* mây + lấp lánh */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
-body::before{background:
- radial-gradient(circle,var(--spark) 0 1.6px,transparent 2.4px) 0 0/120px 140px,
- radial-gradient(circle,var(--spark2) 0 1.2px,transparent 2px) 40px 60px/170px 130px,
- radial-gradient(circle,var(--spark) 0 2.2px,transparent 3px) 90px 20px/210px 190px,
- radial-gradient(circle,#ffe9a8 0 1.4px,transparent 2.2px) 20px 100px/260px 220px;animation:tw 3.6s ease-in-out infinite alternate}
-body::after{background:
- radial-gradient(48px 18px at 14% 12%,#ffffffd0 60%,transparent 100%),radial-gradient(70px 22px at 20% 12.6%,#ffffffb0 60%,transparent 100%),
- radial-gradient(54px 18px at 84% 30%,#ffffffc0 60%,transparent 100%),radial-gradient(80px 24px at 90% 30.8%,#ffffffa0 60%,transparent 100%),
- radial-gradient(60px 20px at 8% 78%,#ffffffb8 60%,transparent 100%),radial-gradient(84px 24px at 14% 78.8%,#ffffff98 60%,transparent 100%);filter:blur(5px);opacity:.9}
-:root[data-theme="dark"] body::after{opacity:.15}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{opacity:.15}}
-@keyframes tw{from{opacity:.45}to{opacity:1}}
-/* thẻ / khung 3D */
-.card,.pill,.ib,#modal>div{background:linear-gradient(180deg,#ffffffa6 0,#ffffff00 42%),linear-gradient(180deg,var(--cardA),var(--cardB));border:2px solid var(--edge)}
-.card{border-radius:26px;box-shadow:0 5px 0 var(--lip),0 14px 24px var(--cast),inset 0 2px 0 var(--hi),inset 0 -4px 8px var(--shade);margin-bottom:16px}
-.pill{border-radius:22px;box-shadow:0 3px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi)}
-.ib{box-shadow:0 4px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi);transition:transform .08s,box-shadow .08s}.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lip),inset 0 2px 0 var(--hi)}
-.seg{background:linear-gradient(180deg,var(--trayA),var(--trayB));border:2px solid var(--edge);border-radius:24px;padding:5px;box-shadow:inset 0 3px 6px var(--shade),0 3px 0 var(--lip),0 8px 14px var(--cast)}
-/* nút kẹo dẻo (xanh biển) */
-.seg button.on,.it button,.chip.on,.chip.on:nth-child(odd),.bsw .on,nav button.on{
- color:#fff;text-shadow:0 1px 0 var(--cd),0 2px 4px #0003;border:2px solid #ffffff90;border-bottom:5px solid var(--cd);
- background:linear-gradient(180deg,#ffffff7a 0,#ffffff1a 49%,#ffffff00 51%),linear-gradient(180deg,var(--c1),var(--c2));
- box-shadow:0 6px 12px color-mix(in srgb,var(--c2) 38%,transparent),inset 0 2px 0 #ffffffb0,inset 0 -3px 5px #0b4a7a30}
-/* nút kẹo dẻo (xanh lá) */
-.btn,.chip.on:nth-child(even){color:#0a4a2c;text-shadow:0 1px 0 #ffffff90;border:2px solid #ffffffa0;border-bottom:5px solid var(--dd);
- background:linear-gradient(180deg,#ffffff80 0,#ffffff20 49%,#ffffff00 51%),linear-gradient(180deg,var(--d1),var(--d2));
- box-shadow:0 6px 12px color-mix(in srgb,var(--d2) 40%,transparent),inset 0 2px 0 #ffffffb0,inset 0 -3px 5px #0a5a3330}
-.btn{border-radius:18px;padding:12px 14px;font-size:15px}
-.btn.alt{color:var(--ink);text-shadow:none;border:2px solid var(--edge);border-bottom:5px solid var(--lip);background:linear-gradient(180deg,#ffffffb0 0,#ffffff00 50%),linear-gradient(180deg,var(--cardA),var(--trayA));box-shadow:0 5px 10px var(--cast),inset 0 2px 0 var(--hi)}
-.btn.alt[onclick^=drink]{color:#0a4a2c;text-shadow:0 1px 0 #ffffff90;border-color:#ffffffa0;border-bottom-color:var(--dd);background:linear-gradient(180deg,#ffffff80 0,#ffffff20 49%,#ffffff00 51%),linear-gradient(180deg,var(--d1),var(--d2));box-shadow:0 6px 12px color-mix(in srgb,var(--d2) 40%,transparent),inset 0 2px 0 #ffffffb0}
-.btn:active,.it button:active,.chip:active,.bsw button:active,nav button:active{transform:translateY(3px);border-bottom-width:2px;box-shadow:inset 0 2px 0 #fff8}
+body::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22380%22 height=%22320%22%3E%3Cpolygon points=%2240.0,42.0 42.2,47.8 48.0,50.0 42.2,52.2 40.0,58.0 37.8,52.2 32.0,50.0 37.8,47.8%22 fill=%22%23c58bff%22/%3E%3Cpolygon points=%22220.0,28.0 221.7,32.3 226.0,34.0 221.7,35.7 220.0,40.0 218.3,35.7 214.0,34.0 218.3,32.3%22 fill=%22%23ffd86b%22/%3E%3Cpolygon points=%22330.0,123.0 332.0,128.0 337.0,130.0 332.0,132.0 330.0,137.0 328.0,132.0 323.0,130.0 328.0,128.0%22 fill=%22%238fd0ff%22/%3E%3Cpolygon points=%2295.0,204.0 96.7,208.3 101.0,210.0 96.7,211.7 95.0,216.0 93.3,211.7 89.0,210.0 93.3,208.3%22 fill=%22%23ff9ccc%22/%3E%3Cpolygon points=%22260.0,242.0 262.2,247.8 268.0,250.0 262.2,252.2 260.0,258.0 257.8,252.2 252.0,250.0 257.8,247.8%22 fill=%22%23c58bff%22/%3E%3Cpolygon points=%22170.0,131.0 171.1,133.9 174.0,135.0 171.1,136.1 170.0,139.0 168.9,136.1 166.0,135.0 168.9,133.9%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22130%22 cy=%2280%22 r=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22300%22 cy=%2260%22 r=%221.8%22 fill=%22%239fd8ff%22/%3E%3Ccircle cx=%2220%22 cy=%22160%22 r=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22200%22 cy=%22300%22 r=%222%22 fill=%22%23ffc2e0%22/%3E%3Ccircle cx=%22350%22 cy=%22230%22 r=%221.6%22 fill=%22%23fff%22/%3E%3C/svg%3E") 0 0/380px 320px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22470%22%3E%3Cpolygon points=%2280.0,291.0 82.5,297.5 89.0,300.0 82.5,302.5 80.0,309.0 77.5,302.5 71.0,300.0 77.5,297.5%22 fill=%22%23ffd86b%22/%3E%3Cpolygon points=%22430.0,81.0 432.5,87.5 439.0,90.0 432.5,92.5 430.0,99.0 427.5,92.5 421.0,90.0 427.5,87.5%22 fill=%22%23ffffff%22/%3E%3Cpolygon points=%22300.0,394.0 301.7,398.3 306.0,400.0 301.7,401.7 300.0,406.0 298.3,401.7 294.0,400.0 298.3,398.3%22 fill=%22%238fd0ff%22/%3E%3Cpolygon points=%22500.0,323.0 502.0,328.0 507.0,330.0 502.0,332.0 500.0,337.0 498.0,332.0 493.0,330.0 498.0,328.0%22 fill=%22%23ff9ccc%22/%3E%3Cpolygon points=%22190.0,114.0 191.7,118.3 196.0,120.0 191.7,121.7 190.0,126.0 188.3,121.7 184.0,120.0 188.3,118.3%22 fill=%22%23c58bff%22/%3E%3Ccircle cx=%2260%22 cy=%2240%22 r=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22380%22 cy=%22220%22 r=%222.2%22 fill=%22%23d9b8ff%22/%3E%3Ccircle cx=%22250%22 cy=%22260%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22520%22 cy=%22440%22 r=%222%22 fill=%22%239fd8ff%22/%3E%3C/svg%3E") 130px 90px/560px 470px;animation:tw 3.2s ease-in-out infinite alternate}
+body::after{background:radial-gradient(circle at calc(4% + -99px) calc(84% + 22px),#fffffff2 0,#ffffffe0 58px,transparent 61px),radial-gradient(circle at calc(4% + -45px) calc(84% + -13px),#fffffff2 0,#ffffffe0 77px,transparent 80px),radial-gradient(circle at calc(4% + 18px) calc(84% + -27px),#fffffff2 0,#ffffffe0 91px,transparent 94px),radial-gradient(circle at calc(4% + 76px) calc(84% + -4px),#fffffff2 0,#ffffffe0 72px,transparent 75px),radial-gradient(circle at calc(4% + 125px) calc(84% + 22px),#fffffff2 0,#ffffffe0 53px,transparent 56px),radial-gradient(circle at calc(4% + 9px) calc(84% + 22px),#fffffff2 0,#ffffffe0 110px,transparent 113px),radial-gradient(circle at calc(96% + -105px) calc(86% + 24px),#fffffff2 0,#ffffffe0 61px,transparent 64px),radial-gradient(circle at calc(96% + -48px) calc(86% + -14px),#fffffff2 0,#ffffffe0 82px,transparent 85px),radial-gradient(circle at calc(96% + 19px) calc(86% + -29px),#fffffff2 0,#ffffffe0 97px,transparent 100px),radial-gradient(circle at calc(96% + 81px) calc(86% + -5px),#fffffff2 0,#ffffffe0 76px,transparent 80px),radial-gradient(circle at calc(96% + 133px) calc(86% + 24px),#fffffff2 0,#ffffffe0 56px,transparent 59px),radial-gradient(circle at calc(96% + 10px) calc(86% + 24px),#fffffff2 0,#ffffffe0 117px,transparent 120px),radial-gradient(circle at calc(94% + -68px) calc(34% + 15px),#fffffff2 0,#ffffffe0 40px,transparent 43px),radial-gradient(circle at calc(94% + -31px) calc(34% + -9px),#fffffff2 0,#ffffffe0 53px,transparent 56px),radial-gradient(circle at calc(94% + 12px) calc(34% + -18px),#fffffff2 0,#ffffffe0 63px,transparent 66px),radial-gradient(circle at calc(94% + 52px) calc(34% + -3px),#fffffff2 0,#ffffffe0 50px,transparent 53px),radial-gradient(circle at calc(94% + 86px) calc(34% + 15px),#fffffff2 0,#ffffffe0 36px,transparent 39px),radial-gradient(circle at calc(94% + 6px) calc(34% + 15px),#fffffff2 0,#ffffffe0 76px,transparent 79px),radial-gradient(circle at calc(5% + -62px) calc(38% + 14px),#fffffff2 0,#ffffffe0 36px,transparent 39px),radial-gradient(circle at calc(5% + -28px) calc(38% + -8px),#fffffff2 0,#ffffffe0 48px,transparent 51px),radial-gradient(circle at calc(5% + 11px) calc(38% + -17px),#fffffff2 0,#ffffffe0 57px,transparent 60px),radial-gradient(circle at calc(5% + 48px) calc(38% + -3px),#fffffff2 0,#ffffffe0 45px,transparent 48px),radial-gradient(circle at calc(5% + 78px) calc(38% + 14px),#fffffff2 0,#ffffffe0 33px,transparent 36px),radial-gradient(circle at calc(5% + 6px) calc(38% + 14px),#fffffff2 0,#ffffffe0 69px,transparent 72px),radial-gradient(circle at calc(60% + -49px) calc(6% + 11px),#fffffff2 0,#ffffffe0 29px,transparent 32px),radial-gradient(circle at calc(60% + -22px) calc(6% + -7px),#fffffff2 0,#ffffffe0 38px,transparent 41px),radial-gradient(circle at calc(60% + 9px) calc(6% + -13px),#fffffff2 0,#ffffffe0 46px,transparent 49px),radial-gradient(circle at calc(60% + 38px) calc(6% + -2px),#fffffff2 0,#ffffffe0 36px,transparent 39px),radial-gradient(circle at calc(60% + 63px) calc(6% + 11px),#fffffff2 0,#ffffffe0 26px,transparent 29px),radial-gradient(circle at calc(60% + 4px) calc(6% + 11px),#fffffff2 0,#ffffffe0 55px,transparent 58px);filter:blur(1.5px);opacity:.95}
+:root[data-theme="dark"] body::after{opacity:.12}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{opacity:.12}}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+/* thẻ 3D */
+.card,.pill,.ib,#modal>div{background:linear-gradient(180deg,#ffffffb0 0,#ffffff00 42%),linear-gradient(180deg,var(--cardA),var(--cardB));border:2px solid var(--edge)}
+.card{border-radius:28px;box-shadow:0 5px 0 var(--lip),0 14px 26px var(--cast),inset 0 2px 0 var(--hi),inset 0 -4px 8px var(--shade);margin-bottom:16px}
+.pill{border-radius:22px;box-shadow:0 4px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi)}
+header .pill{color:#6a2f08;text-shadow:0 1px 0 #ffffff90;border:2px solid #ffffffb0;border-bottom:5px solid #d9742e;background:linear-gradient(180deg,#ffffff80 0,#ffffff1a 49%,#ffffff00 51%),linear-gradient(180deg,#ffd49a,#ff9f5e);box-shadow:0 6px 12px #ff8a3d55,inset 0 2px 0 #ffffffb0}
+.ib{color:#6a3fb0;box-shadow:0 4px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi);transition:transform .08s,box-shadow .08s}.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lip),inset 0 2px 0 var(--hi)}
+.seg{background:linear-gradient(180deg,#ffffffc0,#fbeaff);border:2px solid var(--edge);border-radius:26px;padding:5px;box-shadow:inset 0 3px 6px var(--shade),0 4px 0 var(--lip),0 10px 16px var(--cast)}
 .seg button{transition:transform .08s}
-.seg button.on{border-radius:18px}
-/* chip chọn bình / % : trắng kẹo, mép đáy xen kẽ xanh biển - xanh lá */
-.chip{border:2px solid var(--edge);border-bottom:5px solid #9bd9ef;border-radius:18px;color:var(--ink);background:linear-gradient(180deg,#ffffffb0 0,#ffffff00 50%),linear-gradient(180deg,var(--cardA),var(--trayA));box-shadow:0 4px 8px var(--cast),inset 0 2px 0 var(--hi);transition:transform .08s,border-bottom-width .08s}
-.chip:nth-child(even){border-bottom-color:#9fe6bd}
-.chip.on:nth-child(even) small{color:#0a4a2c}.chip.on small{opacity:.9}
-.chip.on:not(:nth-child(even)) small{color:#fff}
-.bsw button{border:2px solid #ffffffb0;border-bottom:4px solid var(--lip);background:linear-gradient(180deg,#fff,#e4f6fb);color:var(--ink);box-shadow:0 3px 6px var(--cast)}
+/* nút xanh trời kẹo dẻo */
+.seg button.on,.bsw .on,nav button.on,.btn.alt[onclick^=drink]{color:#fff;text-shadow:0 1px 0 var(--cd),0 2px 4px #0003;border:2px solid #ffffffa0;border-bottom:5px solid var(--cd);background:linear-gradient(180deg,#ffffff80 0,#ffffff1a 49%,#ffffff00 51%),linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 6px 12px color-mix(in srgb,var(--c2) 40%,transparent),inset 0 2px 0 #ffffffb0,inset 0 -3px 5px #0b4a7a30}
+.seg button.on{border-radius:20px}
+/* nút xanh mint */
+.btn,.it button{color:#0a4a3c;text-shadow:0 1px 0 #ffffff90;border:2px solid #ffffffa8;border-bottom:5px solid var(--dd);border-radius:18px;background:linear-gradient(180deg,#ffffff80 0,#ffffff20 49%,#ffffff00 51%),linear-gradient(180deg,var(--d1),var(--d2));box-shadow:0 6px 12px color-mix(in srgb,var(--d2) 42%,transparent),inset 0 2px 0 #ffffffb0,inset 0 -3px 5px #0a5a4a30}
+.btn{padding:12px 14px;font-size:15px}.it button{border-radius:12px}
+.btn.alt{color:var(--ink);text-shadow:none;border:2px solid var(--edge);border-bottom:5px solid var(--lip);background:linear-gradient(180deg,#ffffffb0 0,#ffffff00 50%),linear-gradient(180deg,var(--cardA),var(--trayA));box-shadow:0 5px 10px var(--cast),inset 0 2px 0 var(--hi)}
+.btn.alt[onclick^=drink]{color:#fff;font-size:17px;padding:14px;border-radius:20px;border-bottom-width:6px}
+.btn:active,.it button:active,.chip:active,.bsw button:active,nav button:active{transform:translateY(3px);border-bottom-width:2px;box-shadow:inset 0 2px 0 #fff8}
+/* chip nhiều màu pastel */
+.chip{--k1:#ffd29e;--k2:#ff9f5e;--kd:#d9742e;color:#5a2a08;text-shadow:0 1px 0 #ffffff80;border:2px solid #ffffffb0;border-bottom:5px solid var(--kd);border-radius:18px;background:linear-gradient(180deg,#ffffff85 0,#ffffff1a 49%,#ffffff00 51%),linear-gradient(180deg,var(--k1),var(--k2));box-shadow:0 5px 10px color-mix(in srgb,var(--k2) 40%,transparent),inset 0 2px 0 #ffffffb0;transition:transform .08s,border-bottom-width .08s}
+.chip:nth-child(6n+2){--k1:#b8f5df;--k2:#5fdcb2;--kd:#2fa985;color:#0a4a3c}
+.chip:nth-child(6n+3){--k1:#c4e6ff;--k2:#6dbcf7;--kd:#3a8fd0;color:#0c3a63}
+.chip:nth-child(6n+4){--k1:#c9d4ff;--k2:#8aa2f7;--kd:#5a74d0;color:#1a2a6a}
+.chip:nth-child(6n+5){--k1:#ffc6ea;--k2:#f58ed2;--kd:#c75fa6;color:#6a1f55}
+.chip:nth-child(6n+6){--k1:#ffc2c2;--k2:#f58088;--kd:#c9545e;color:#6a1a22}
+.row[style*="margin-top:8px"]>.chip:nth-child(2){--k1:#ffc6ea;--k2:#f58ed2;--kd:#c75fa6;color:#6a1f55}
+.row[style*="margin-top:8px"]>.chip:nth-child(3){--k1:#e2cdff;--k2:#b68cf5;--kd:#8559cf;color:#3d1a73}
+.row[style*="margin-top:8px"]>.chip:nth-child(4){--k1:#c4e6ff;--k2:#6dbcf7;--kd:#3a8fd0;color:#0c3a63}
+.chip.on{color:var(--ink);text-shadow:none;border:3px solid #3aa6f0;border-bottom:6px solid #2b82d0;background:linear-gradient(180deg,#ffffffd0 0,#ffffff30 50%,#ffffff00 51%),linear-gradient(180deg,#ffffff,#e4f3ff);box-shadow:0 0 0 3px #3aa6f044,0 8px 14px #3aa6f055,inset 0 2px 0 #fff;transform:translateY(-2px)}
+.chip small{color:inherit;opacity:.85}
+.bsw button{border:2px solid #ffffffb0;border-bottom:4px solid var(--lip);background:linear-gradient(180deg,#fff,#efe6ff);color:var(--ink);box-shadow:0 3px 6px var(--cast)}
 .bsw .on{border-bottom-color:var(--cd)}
-.it{border-radius:20px;border:2px solid var(--edge);background:linear-gradient(180deg,#ffffffa0 0,#ffffff00 40%),linear-gradient(180deg,var(--cardA),var(--trayA));box-shadow:0 4px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi)}
-.it button{border-radius:12px}
-/* thanh điều hướng dưới */
-nav{margin:0 12px 10px;border-radius:30px;padding:8px;gap:4px;background:linear-gradient(180deg,#ffffffc0 0,#ffffff00 45%),linear-gradient(180deg,var(--trayB),var(--trayA));border:2px solid var(--edge);box-shadow:0 5px 0 var(--lip),0 12px 22px var(--cast),inset 0 2px 0 var(--hi)}
-nav button{border-radius:22px;color:var(--sub);font-weight:700;border:2px solid transparent;transition:transform .08s}
-nav button.on{font-weight:800;border-radius:22px}
+.it{border-radius:22px;border:2px solid var(--edge);background:linear-gradient(180deg,#ffffffa0 0,#ffffff00 40%),linear-gradient(180deg,var(--cardA),var(--cardB));box-shadow:0 4px 0 var(--lip),0 8px 14px var(--cast),inset 0 2px 0 var(--hi)}
+/* thống kê & lần uống tiếp theo */
+.hm>div:nth-child(2)>.card:first-child b{color:var(--n2);font-size:17px}.hm>div:nth-child(2)>.card:first-child .row>div:first-child b{color:var(--n1)}
+.hm>div:nth-child(2)>.card:nth-child(2){color:#0b4f45;background:linear-gradient(180deg,#ffffff70 0,#ffffff00 42%),linear-gradient(180deg,#b4f3df,#6edcc0);border-color:#ffffffc0;box-shadow:0 5px 0 #3fb597,0 14px 26px #2fa98555,inset 0 2px 0 #ffffffd0,inset 0 -4px 8px #1c8a7040}
+.hm>div:nth-child(2)>.card:nth-child(2) small{color:#17695c}
+/* thanh điều hướng */
+nav{margin:0 12px 10px;border-radius:32px;padding:8px;gap:4px;background:linear-gradient(180deg,#ffffffc0 0,#ffffff00 45%),linear-gradient(180deg,#d6ebff,var(--trayA));border:2px solid var(--edge);box-shadow:0 5px 0 #a9c9ee,0 12px 22px var(--cast),inset 0 2px 0 var(--hi)}
+nav button{border-radius:24px;color:var(--sub);font-weight:700;border:2px solid transparent;transition:transform .08s}
+nav button.on{font-weight:800;border-radius:24px}
 /* khu cây */
-.card.stage{border-radius:30px;border:3px solid #fff;background:linear-gradient(180deg,#8edcf9 0%,#c4f1f0 55%,#b9efae 100%);box-shadow:0 6px 0 var(--lip),0 16px 28px var(--cast),inset 0 3px 0 #ffffffc0,inset 0 0 44px #ffffff66}
-.pct{color:#0c4b66;text-shadow:0 2px 0 #fff,0 0 10px #fffc}.pct b{font-size:36px}
-.bubble{border:2px solid #fff;box-shadow:0 5px 0 #bfe6f1,0 12px 18px var(--cast)}
+.card.stage{border-radius:32px;border:3px solid #fff;background:linear-gradient(180deg,#c2f5de 0%,#dcfaec 55%,#c6f1a8 100%);box-shadow:0 6px 0 #a9d9c3,0 16px 28px var(--cast),inset 0 3px 0 #ffffffd0,inset 0 0 46px #ffffff80}
+.pct{color:#16365a;text-shadow:0 2px 0 #fff,0 0 10px #fffc}.pct b{font-size:36px}
+.bubble{border:2px solid #fff;box-shadow:0 5px 0 #d9c9ef,0 12px 18px var(--cast)}
 /* thanh XP */
-.bar{height:18px;border-radius:12px;background:linear-gradient(180deg,var(--trayA),var(--trayB));border:2px solid var(--edge);box-shadow:inset 0 3px 5px var(--shade),0 2px 0 var(--lip);padding:0}
-.bar i{position:relative;border-radius:10px;background:linear-gradient(180deg,var(--d1),var(--d2) 55%,var(--dd));box-shadow:inset 0 -2px 0 #0a5a3355,0 0 10px color-mix(in srgb,var(--d2) 55%,transparent)}
+.bar{height:18px;border-radius:12px;background:linear-gradient(180deg,#e9e0f8,#f8f3ff);border:2px solid var(--edge);box-shadow:inset 0 3px 5px var(--shade),0 2px 0 var(--lip)}
+.bar i{position:relative;border-radius:10px;background:linear-gradient(180deg,#b8f58a,#52d36a 55%,#2fa84e);box-shadow:inset 0 -2px 0 #1a7a3455,0 0 10px #52d36a77}
 .bar i::after{content:"";position:absolute;left:6px;right:6px;top:2px;height:36%;border-radius:8px;background:linear-gradient(180deg,#ffffffc0,#ffffff10)}
-/* nút giọt nước pha lê */
-#wb{border:3px solid #ffffffc0;background:radial-gradient(circle at 36% 28%,#c8f2ff 0,#5fd0ff 38%,var(--c2) 78%,var(--cd) 100%);box-shadow:0 0 0 7px color-mix(in srgb,var(--c2) 18%,transparent),0 0 30px color-mix(in srgb,var(--c1) 80%,transparent),0 6px 0 var(--cd),0 14px 22px var(--cast),inset 0 -9px 14px #0b4a8a55,inset 0 3px 0 #ffffffc0}
+/* giọt nước pha lê */
+#wb{border:3px solid #ffffffc8;background:radial-gradient(circle at 36% 28%,#d6f6ff 0,#6fd2ff 36%,var(--c2) 78%,var(--cd) 100%);box-shadow:0 0 0 7px #ffffff55,0 0 32px color-mix(in srgb,var(--c1) 85%,transparent),0 6px 0 var(--cd),0 14px 22px var(--cast),inset 0 -9px 14px #0b4a8a55,inset 0 3px 0 #ffffffc0}
 #wb::before{content:"";position:absolute;left:15%;top:8%;width:48%;height:30%;border-radius:50%;background:linear-gradient(180deg,#fffffff0,#ffffff10);transform:rotate(-26deg);pointer-events:none}
 #wb::after{content:"";position:absolute;right:17%;bottom:16%;width:12%;height:12%;border-radius:50%;background:#ffffffb0;pointer-events:none}
 #wb.hold{transform:translateY(3px) scale(.94)}
-.cal div{box-shadow:inset 0 -2px 0 var(--shade)}.cal .ok{background:linear-gradient(180deg,var(--d1),var(--d2));color:#0a4a2c;box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #0a5a3340}
+.cal div{box-shadow:inset 0 -2px 0 var(--shade)}.cal .ok{background:linear-gradient(180deg,#b8f5df,#5fdcb2);color:#0a4a3c;box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #1c8a7040}
 .chart i{background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #0b4a7a40}
 input,select,textarea{border:2px solid var(--line);box-shadow:inset 0 2px 4px var(--shade)}
+/* tối: khay dùng token */
+:root[data-theme="dark"] .seg,:root[data-theme="dark"] nav,:root[data-theme="dark"] .bar{background:linear-gradient(180deg,var(--trayB),var(--trayA))}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg,:root:not([data-theme="light"]) nav,:root:not([data-theme="light"]) .bar{background:linear-gradient(180deg,var(--trayB),var(--trayA))}}
 </style></head><body>
 <div id="app"><header><div class="pill">🪙 <span id="coin"></span></div><div class="pill">🔥 <span id="stk"></span> ngày</div><i></i><button class="ib" id="usr" aria-label="Tài khoản" onclick="login()">👤</button><button class="ib" id="snd" aria-label="Bật tắt âm thanh"></button></header>
 <main id="main"></main>
