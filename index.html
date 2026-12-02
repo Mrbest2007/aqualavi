@@ -53,6 +53,42 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hm{display:block}.chip small{display:block;font-weight:600}
 @media(min-width:900px){#app{max-width:1040px}.hm{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.stage svg{height:390px}}
 input[type=time]{font-size:1.05rem;font-weight:700}.qt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qt .chip{padding:5px 9px;font-size:12px;min-width:0}
+/* ===== Glossy 3D game layer ===== */
+:root{--cardA:#ffffffee;--cardB:#e6f8fbe6;--edge:#ffffffb3;--shade:#1a6a8a40;--cast:#0e4a6a30;--hi:#ffffffcc;--lo:#1f5570}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cardA:#1f566b;--cardB:#133746;--edge:#ffffff24;--shade:#00000059;--cast:#00000059;--hi:#ffffff30;--lo:#000}}
+:root[data-theme="dark"]{--cardA:#1f566b;--cardB:#133746;--edge:#ffffff24;--shade:#00000059;--cast:#00000059;--hi:#ffffff30;--lo:#000}
+.card,.pill,.ib,.seg,nav,#modal>div{background:linear-gradient(180deg,var(--cardA),var(--cardB));border:1px solid var(--edge)}
+.card{border-radius:22px;box-shadow:0 10px 22px var(--cast),inset 0 1px 0 var(--hi),inset 0 -3px 0 var(--shade)}
+.pill{box-shadow:0 4px 10px var(--cast),inset 0 1px 0 var(--hi),inset 0 -2px 0 var(--shade)}
+.ib{box-shadow:0 4px 10px var(--cast),inset 0 1px 0 var(--hi),inset 0 -3px 0 var(--shade);transition:transform .08s}.ib:active{transform:translateY(2px)}
+.seg{box-shadow:inset 0 2px 5px var(--shade)}
+nav{border-radius:24px 24px 0 0;box-shadow:0 -6px 16px var(--cast),inset 0 1px 0 var(--hi)}
+/* nút kiểu game: viền đáy dày, nhấn thì lún */
+.btn,.seg button.on,.bsw .on,.it button,.chip.on{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 62%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 82%,#000));
+  color:#fff;border:1px solid #ffffff55;border-bottom:4px solid color-mix(in srgb,var(--acc) 58%,#000);
+  box-shadow:0 5px 12px color-mix(in srgb,var(--acc) 40%,transparent),inset 0 1px 0 #ffffff80;
+  text-shadow:0 1px 0 #0003;transition:transform .08s,border-bottom-width .08s}
+.btn:active,.it button:active,.chip:active,.bsw button:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.alt{background:linear-gradient(180deg,var(--cardA),var(--line));color:var(--ink);border-color:var(--edge);border-bottom:4px solid color-mix(in srgb,var(--line) 60%,#000);text-shadow:none;box-shadow:inset 0 1px 0 var(--hi)}
+.chip{border-bottom-width:4px;box-shadow:inset 0 1px 0 var(--hi)}
+.chip.on{color:#fff}
+.it{background:linear-gradient(180deg,var(--cardA),var(--in));border:1px solid var(--edge);box-shadow:0 4px 10px var(--cast),inset 0 -3px 0 var(--shade)}
+.cal div{box-shadow:inset 0 -2px 0 var(--shade)}.cal .ok{box-shadow:inset 0 2px 0 #fff8,inset 0 -3px 0 #2b9a5a66}
+/* khung cây */
+.card.stage{background:linear-gradient(180deg,#9be8f0 0%,#d4f7e8 70%,#bff0a0 100%)}
+.stage{border-radius:26px;border:3px solid #ffffffb0;box-shadow:0 12px 26px var(--cast),inset 0 2px 0 #fff,inset 0 -5px 0 #0e4a6a2e,inset 0 0 40px #ffffff55}
+.pct{text-shadow:0 2px 0 #fff,0 3px 8px #ffffffcc}.pct b{font-size:34px}
+.bubble{box-shadow:0 5px 0 #c5e6ef,0 10px 18px var(--cast)}
+.bsw button{box-shadow:inset 0 1px 0 #fff,0 3px 6px var(--cast);border-bottom:3px solid #0003}
+/* thanh XP: khay lõm + vệt sáng */
+.bar{height:16px;border-radius:10px;background:var(--line);box-shadow:inset 0 3px 5px var(--shade),0 1px 0 var(--hi)}
+.bar i{position:relative;border-radius:10px;background:linear-gradient(180deg,#a7f3b4 0%,#4ade80 45%,#16a34a 100%);box-shadow:inset 0 -2px 0 #0b6a2f66,0 0 10px #22c55e66}
+.bar i::after{content:"";position:absolute;left:6px;right:6px;top:2px;height:35%;border-radius:8px;background:linear-gradient(180deg,#ffffffb0,#ffffff10)}
+/* nút giọt nước: glossy dome + glow */
+#wb{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent),0 0 26px color-mix(in srgb,var(--acc) 60%,transparent),0 10px 20px var(--cast),inset 0 -8px 12px #0b2f5a59,inset 0 3px 0 #ffffff80;border:2px solid #ffffff80}
+#wb::before{content:"";position:absolute;left:16%;top:9%;width:46%;height:28%;border-radius:50%;background:linear-gradient(180deg,#ffffffd9,#ffffff10);transform:rotate(-24deg);pointer-events:none}
+.chart i{box-shadow:inset 0 2px 0 #fff8,inset 0 -3px 0 #0b4a7a40}
 </style></head><body>
 <div id="app"><header><div class="pill">🪙 <span id="coin"></span></div><div class="pill">🔥 <span id="stk"></span> ngày</div><i></i><button class="ib" id="usr" aria-label="Tài khoản" onclick="login()">👤</button><button class="ib" id="snd" aria-label="Bật tắt âm thanh"></button></header>
 <main id="main"></main>
